@@ -1,0 +1,3 @@
+elife-43920-fig6-data1.xlsx column D (run from row 7, 58 values): 3 matching windows, first ('randn', 0, 205)
+elife-43920-fig6-figsupp1-data1.xlsx column D (run from row 8, 58 values): 3 matching windows, first ('randn', 0, 205)
+37 numeric runs of at least 8 values (6836 values) searched in both files

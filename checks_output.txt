@@ -1,0 +1,62 @@
+randn stream after rng(0) generated: 12000 draws (z[0:4] = [0.5377, 1.8339, -2.2588, 0.8622])
+
+1. Printed precision down each alpha column: cells with more than 4 decimals, rows 1-19 versus rows 20-58
+   Figure 6 sheet, 'WT - 0.4%': rows 1-19: 19 of 19; rows 20-58: 1 of 39
+   Figure 6 sheet, 'WT - 1.0%': rows 1-19: 19 of 19; rows 20-58: 39 of 39
+   Figure 6 sheet, 'ΔvpsL - 0.4%': rows 1-19: 0 of 19; rows 20-58: 0 of 39
+   Figure 6 sheet, 'ΔABC - 0.4%': rows 1-19: 18 of 19; rows 20-58: 39 of 39
+   Figure 6 - figure supplement 1 sheet, 'WT - 0.4% Copy 1': rows 1-19: 19 of 19; rows 20-58: 1 of 39
+   Figure 6 - figure supplement 1 sheet, 'WT - 0.4% Copy 2': rows 1-19: 19 of 19; rows 20-58: 38 of 39
+   Figure 6 - figure supplement 1 sheet, 'WT - 0.4% Copy 3': rows 1-19: 18 of 19; rows 20-58: 39 of 39
+   Figure 6 - figure supplement 1 sheet, 'WT - 1.0% Copy 1': rows 1-19: 19 of 19; rows 20-58: 39 of 39
+   Figure 6 - figure supplement 1 sheet, 'WT - 1.0% Copy 2': rows 1-19: 19 of 19; rows 20-58: 38 of 39
+   Figure 6 - figure supplement 1 sheet, 'WT - 1.0% Copy 3': rows 1-19: 19 of 19; rows 20-58: 39 of 39
+   'WT - 0.4%' rows 20-58 (t = 30-77.5 h): decimals of the printed values, counted: {2: 1, 3: 4, 4: 33, 5: 1}
+   The 'WT - 0.4%' column (and Copy 1 in the supplement) is the only one with 6-decimal values in rows 1-19 and
+   (almost) none after them; the change is at row 19/20, the end of the 19 reproduced values (t = 28.75 h).
+
+2. The recipe round(1.055 + 0.01*z, 6): every value, and the rounding rule
+   round: 19 of 19; floor: 6 of 19; ceil: 13 of 19
+   largest |published - generated| = 4.63e-07 (half the printed step is 5.0e-07)
+   free least-squares fit of the 19 values on the 19 draws: a = 1.055000084, b = 0.010000025
+   the 19 values: mean 1.05489, SD 0.00915; the 19 draws: mean -0.0110, SD 0.9147
+
+3. The two spreadsheets carry the same series
+   Figure 6 'WT - 0.4%' vs supplement 'WT - 0.4% Copy 1', all 58 rows: 58 of 58 identical (t values identical: True)
+
+4. The rest of column 'WT - 0.4%' does not continue the stream
+   rows 26-64 (39 values, 4 decimals) vs the next 39 draws with the same a, b: 0 of 39 equal when rounded to 4 decimals; first: published 1.0502 vs generated 1.0399
+   the same 39 values vs the 39 draws just before the block, a, b unchanged: 0 of 39
+
+5. Other alpha series against the same randn stream (and MATLAB's rand stream), seed 5489
+   Figure 6 'WT - 0.4%': 3 windows match (first: ('randn', 0, 205): rows from 1, offset 205)
+   Figure 6 'WT - 1.0%': 0 windows match
+   Figure 6 'ΔvpsL - 0.4%': 0 windows match
+   Figure 6 'ΔABC - 0.4%': 0 windows match
+   supplement 'WT - 0.4% Copy 1': 3 windows match (first: ('randn', 0, 205): rows from 1, offset 205)
+   supplement 'WT - 0.4% Copy 2': 0 windows match
+   supplement 'WT - 0.4% Copy 3': 0 windows match
+   supplement 'WT - 1.0% Copy 1': 0 windows match
+   supplement 'WT - 1.0% Copy 2': 0 windows match
+   supplement 'WT - 1.0% Copy 3': 0 windows match
+   6 windows match in all 10 columns; each is a window inside the 19-row block (offsets 205, 209, 213 for the windows starting at rows 1, 5, 9);
+   12,000 draws of each stream searched, affine maps of any scale and offset
+
+6. Day-to-day behaviour of the 19 values versus the other series over the same 19 time points
+   series (first 19 time points, t = 6.25-28.75 h): mean, SD, lag-1 autocorrelation of the values
+   Figure 6 'WT - 0.4%' (matched)       mean 1.0549  SD 0.0091  lag-1 -0.06
+   Figure 6 'WT - 1.0%'                 mean 1.0501  SD 0.0120  lag-1 +0.59
+   Figure 6 'ΔvpsL - 0.4%'              mean 1.0652  SD 0.0185  lag-1 +0.73
+   Figure 6 'ΔABC - 0.4%'               mean 1.0634  SD 0.0071  lag-1 +0.29
+   supplement 'WT - 0.4% Copy 2'        mean 1.0707  SD 0.0125  lag-1 +0.52
+   supplement 'WT - 0.4% Copy 3'        mean 1.0569  SD 0.0067  lag-1 +0.52
+   supplement 'WT - 1.0% Copy 1'        mean 1.0501  SD 0.0120  lag-1 +0.59
+   supplement 'WT - 1.0% Copy 2'        mean 1.0413  SD 0.0100  lag-1 +0.23
+   supplement 'WT - 1.0% Copy 3'        mean 1.0379  SD 0.0092  lag-1 +0.55
+   (the 19 draws themselves: lag-1 -0.06; for independent draws the expected lag-1 value is about -1/19 = -0.05)
+
+7. Context from the paper's text: 'remains close to 1' for the mutants
+   Figure 6 'ΔvpsL - 0.4%', all 58 rows: min 1.0396, mean 1.0535, max 1.0982
+   Figure 6 'ΔABC - 0.4%', all 58 rows: min 1.0304, mean 1.0516, max 1.0777
+   Figure 6 'WT - 0.4%', all 58 rows: min 1.0433, max 1.3095; first row above 1.08: t = 40.0 h
+   The article text reports no numerical summary of alpha (no mean, SD, test or p-value), so there is nothing to recompute.
