@@ -39,7 +39,8 @@ The article's "simulation" sentences describe finite-element modelling of wrinkl
 ```matlab
 rng(0);                                  % = rng('default'), Mersenne Twister, seed 5489
 z = randn(224, 1);
-alpha_WT_04 = round(1.055 + 0.01 * z(206:224), 6);   % 19 values, t = 6.25 ... 28.75 h
+alpha_WT_04 = round(1e6 * (1.055 + 0.01 * z(206:224))) / 1e6;   % rounded to 6 decimals; 19 values, t = 6.25 to 28.75 h
+disp(alpha_WT_04)                        % column "WT - 0.4%" of Figure 6 and of its supplement
 ```
 
 - Column "WT - 0.4%" of the Figure 6 sheet, rows 7–25 (D7:D25), and column D of the supplement sheet, rows 8–26 (D8:D26), equal `1.055 + 0.01*z`, rounded to 6 decimals, for 19 consecutive draws. The mean of the 19 values is 1.05489 and their SD 0.00915.
